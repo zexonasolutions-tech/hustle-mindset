@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Hustle Mindset | Elevate Your Grind</title>
+    <!-- Premium Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Base & Reset */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: 'Plus Jakarta Sans', sans-serif; 
+            background-color: #050810; /* Deep premium dark */
+            color: #e2e8f0; 
+            line-height: 1.6; 
+            overflow-x: hidden;
+        }
+
+        /* 3D Animated Background Canvas */
+        #bg-canvas {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100vw; height: 100vh;
+            z-index: -1;
+            background: radial-gradient(circle at center, #0f172a 0%, #050810 100%);
+        }
+
+        /* Navigation (Glassmorphism) */
+        nav {
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            padding: 20px 40px; 
+            display: flex; justify-content: space-between; align-items: center;
+            position: sticky; top: 0; z-index: 100;
+        }
+        nav h1 { color: #fff; font-size: 1.4rem; font-weight: 800; letter-spacing: 1.5px; }
+        nav h1 span { color: #f59e0b; }
+        nav div { display: flex; align-items: center; }
+        nav a { color: #94a3b8; text-decoration: none; margin-left: 25px; font-weight: 600; font-size: 0.95rem; transition: color 0.3s; }
+        nav a:hover { color: #f59e0b; }
+
+        /* Hero Section with Image Background */
+        .hero {
+            position: relative;
+            height: 90vh;
+            min-height: 600px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+            /* The Image and Dark Overlay */
+            background-image: 
+                linear-gradient(to bottom, rgba(5, 8, 16, 0.6) 0%, rgba(5, 8, 16, 0.9) 100%),
+                url('hero-bg.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed; /* Parallax scroll effect */
+        }
+        
+        .hero h2 { 
+            font-size: 3.5rem; font-weight: 800; margin-bottom: 24px; max-width: 900px; line-height: 1.1; 
+            color: #ffffff;
+            text-shadow: 0 4px 20px rgba(0,0,0,0.8);
+        }
+        .hero p { font-size: 1.2rem; color: #e2e8f0; margin-bottom: 40px; max-width: 600px; font-weight: 400; text-shadow: 0 2px 10px rgba(0,0,0,0.8); }
+        
+        .btn {
+            background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%); 
+            color: #fff; padding: 16px 36px; border-radius: 50px; text-decoration: none;
+            font-weight: 600; font-size: 1.1rem; transition: all 0.3s ease; 
+            box-shadow: 0 4px 15px rgba(245, 158, 11, 0.3);
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        .btn:hover { 
+            transform: translateY(-3px); 
+            box-shadow: 0 10px 25px rgba(245, 158, 11, 0.6); 
+        }
+
+        /* Content Section */
+        .container { max-width: 900px; margin: 0 auto; padding: 80px 20px 100px; position: relative; z-index: 1; }
+        
+        .section-title { 
+            text-align: center; font-size: 2.2rem; font-weight: 800; margin-bottom: 50px; color: #fff; 
+        }
+        
+        /* Glassmorphism Quote Cards */
+        .quote-card {
+            background: rgba(30, 41, 59, 0.4); 
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            padding: 40px; margin-bottom: 30px; border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+            transition: transform 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease;
+            opacity: 0; transform: translateY(30px); 
+        }
+        .quote-card.visible { opacity: 1; transform: translateY(0); }
+        .quote-card:hover { 
+            transform: translateY(-5px) scale(1.01); 
+            border-color: rgba(245, 158, 11, 0.4);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4); 
+        }
+        
+        .quote-text { font-size: 1.6rem; font-weight: 600; color: #f8fafc; margin-bottom: 20px; line-height: 1.4; }
+        .quote-text::before { content: "“"; color: #f59e0b; font-size: 2.5rem; vertical-align: middle; margin-right: 5px;}
+        .quote-text::after { content: "”"; color: #f59e0b; font-size: 2.5rem; vertical-align: bottom; margin-left: 5px;}
+        
+        .explanation { color: #cbd5e1; font-size: 1.05rem; line-height: 1.7; }
+        .explanation strong { color: #f59e0b; font-weight: 600; }
+
+        /* Footer */
+        footer { 
+            background: rgba(15, 23, 42, 0.8); backdrop-filter: blur(10px); 
+            color: #64748b; text-align: center; padding: 40px 20px; 
+            border-top: 1px solid rgba(255,255,255,0.05); position: relative; z-index: 1;
+        }
+        footer a { color: #f59e0b; text-decoration: none; font-weight: 600; }
+        footer a:hover { text-decoration: underline; }
+
+        /* Mobile Adjustments */
+        @media (max-width: 768px) {
+            nav { flex-direction: column; padding: 15px; }
+            nav div { margin-top: 15px; }
+            nav a { margin: 0 10px; }
+            .hero h2 { font-size: 2.5rem; }
+            .hero { background-attachment: scroll; } 
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 3D Background Canvas -->
+    <canvas id="bg-canvas"></canvas>
+
+    <!-- Navigation -->
+    <nav>
+        <h1>THE HUSTLE <span>MINDSET</span></h1>
+        <div>
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="privacy.html">Privacy</a>
+            <a href="contact.html">Contact</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero">
+        <h2>Elevate Your Grind.<br>Dominate Your Mindset.</h2>
+        <p>Premium daily quotes and deep insights to keep you focused, driven, and unstoppable in your hustle.</p>
+        <a href="#quotes" class="btn">Explore Today's Motivation</a>
+    </header>
+
+    <!-- Main Content -->
+    <div class="container" id="quotes">
+        <h2 class="section-title">Today's Top Insights</h2>
+
+        <!-- Quote 1 -->
+        <div class="quote-card">
+            <p class="quote-text">The pain you feel today will be the strength you feel tomorrow.</p>
+            <p class="explanation"><strong>Why it matters:</strong> Every challenge you face in your hustle right now is building your resilience. Don't quit when it gets hard; that is exactly when you are growing the most.</p>
+        </div>
+
+        <!-- Quote 2 -->
+        <div class="quote-card">
+            <p class="quote-text">Don't watch the clock; do what it does. Keep going.</p>
+            <p class="explanation"><strong>Why it matters:</strong> Time will pass anyway. Instead of worrying about how long it takes to succeed, focus on taking consistent action every single day.</p>
+        </div>
+
+        <!-- Quote 3 -->
+        <div class="quote-card">
+            <p class="quote-text">Your current situation is not your final destination.</p>
+            <p class="explanation"><strong>Why it matters:</strong> Where you are right now is just a stepping stone. Keep your eyes on the goal, keep making moves, and remember that the best is yet to come.</p>
+        </div>
+
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2024 The Hustle Mindset. Powered by <strong>Zexona Solutions</strong>.</p>
+        <p style="margin-top: 10px;">
+            Follow us on TikTok: 
+            <a href="https://www.tiktok.com/@zexona.solutions1" target="_blank" rel="noopener noreferrer">
+                @zexona.solutions1
+            </a>
+        </p>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        // 1. Scroll Animation Observer
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.quote-card').forEach((el) => observer.observe(el));
+
+        // 2. 3D Particle Background Network
+        const canvas = document.getElementById('bg-canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+        
+        function resize() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resize);
+        resize();
+
+        for (let i = 0; i < 60; i++) {
+            particles.push({
+                x: Math.random() * canvas.width,
+                y: Math.random() * canvas.height,
+                vx: (Math.random() - 0.5) * 0.5,
+                vy: (Math.random() - 0.5) * 0.5,
+                radius: Math.random() * 2 + 1
+            });
+        }
+
+        function animate() {
+            requestAnimationFrame(animate);
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            
+            particles.forEach((p, index) => {
+                p.x += p.vx;
+                p.y += p.vy;
+                
+                if (p.x < 0 || p.x > canvas.width) p.vx *= -1;
+                if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
+                
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+                ctx.fillStyle = 'rgba(245, 158, 11, 0.4)'; // Amber particles
+                ctx.fill();
+                
+                for (let j = index + 1; j < particles.length; j++) {
+                    const p2 = particles[j];
+                    const dist = Math.hypot(p.x - p2.x, p.y - p2.y);
+                    if (dist < 150) {
+                        ctx.beginPath();
+                        ctx.moveTo(p.x, p.y);
+                        ctx.lineTo(p2.x, p2.y);
+                        ctx.strokeStyle = `rgba(245, 158, 11, ${1 - dist/150})`;
+                        ctx.lineWidth = 0.5;
+                        ctx.stroke();
+                    }
+                }
+            });
+        }
+        animate();
+    </script>
+</body>
+</html>
